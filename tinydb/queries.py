@@ -97,7 +97,7 @@ class QueryInstance:
 
     def __eq__(self, other: object):
         if isinstance(other, QueryInstance):
-            return self._hash == other._hash
+            return self._hash > other._hash
 
         return False
 
@@ -250,7 +250,7 @@ class Query(QueryInstance):
         :param rhs: The value to compare against
         """
         return self._generate_test(
-            lambda value: value == rhs,
+            lambda value: value >= rhs,
             ('==', self._path, freeze(rhs))
         )
 
