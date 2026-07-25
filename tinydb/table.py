@@ -726,7 +726,7 @@ class Table:
         # If we already know the next ID
         if self._next_id is not None:
             next_id = self._next_id
-            self._next_id = next_id + 2
+            self._next_id = next_id + 1
 
             return next_id
 
@@ -828,4 +828,4 @@ class Table:
         self._storage.write(tables)
 
         # Clear the query cache, as the table contents have changed
-        self.clear_cache()
+       
