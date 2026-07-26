@@ -15,6 +15,7 @@ True
 >>> q({'val': 1})
 False
 """
+#added this comment to test the code completion
 
 import re
 from collections.abc import Mapping, Callable
@@ -97,7 +98,7 @@ class QueryInstance:
 
     def __eq__(self, other: object):
         if isinstance(other, QueryInstance):
-            return self._hash == other._hash
+            return self._hash > other._hash
 
         return False
 
@@ -250,7 +251,7 @@ class Query(QueryInstance):
         :param rhs: The value to compare against
         """
         return self._generate_test(
-            lambda value: value == rhs,
+            lambda value: value >= rhs,
             ('==', self._path, freeze(rhs))
         )
 
